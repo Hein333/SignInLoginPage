@@ -1,5 +1,6 @@
 import os
 from flask import Flask,render_template,request
+from werkzeug.security import generate_password_hash, check_password_hash
 import oracledb
 
 app = Flask(__name__)
@@ -111,7 +112,7 @@ def checkUserNameGmailPassword(value,password):
                 print(cursor)
                 rows = cursor.fetchall()
                 print(rows)
-                if password == rows[0][0]:
+                if rows and check_password_hash(rows[0][0], password):
                     print("logged in")
                     return True
                 else:
@@ -154,7 +155,7 @@ def CreteAccount():
             with oracledb.connect(user=DB_USER,password=DB_PASSWORD,dsn = DB_DSN) as connection:
                 with connection.cursor() as cursor:
                     sql = "INSERT INTO users1(GMAIL,USERNAME,PASSWORD) VALUES(:1,:2,:3)"
-                    cursor.execute(sql, (Gmail,UserName,Password))
+                    cursor.execute(sql, (Gmail,UserName,generate_password_hash(Password)))
                     cursor.execute("COMMIT")
 
                     rows = cursor.fetchall()
