@@ -20,8 +20,6 @@ def connectDatabase():
                 cursor.execute("SELECT * FROM users1")
 
                 rows = cursor.fetchall()
-                print(rows)
-                print(cursor)
                 return rows
 
     except Exception as e:
@@ -45,7 +43,6 @@ def UsernameCheckInDatabase(Username,datalist):
             break
         elif Username not in usernamelist:
             usernamelist.append(Username)
-            print(usernamelist)
             print("Username added")
             result = True
             break
@@ -70,7 +67,6 @@ def GmailCheckInDatabase(Gmail,datalist):
             break
         elif Gmail not in gmaillist:
             gmaillist.append(Gmail)
-            print(gmaillist)
             print("Gamil added")
             result = True
             break
@@ -109,9 +105,7 @@ def checkUserNameGmailPassword(value,password):
             with connection.cursor() as cursor:
                 sql = "SELECT password FROM users1 WHERE gmail = :2 or username = :2"
                 cursor.execute(sql,{"2":value})
-                print(cursor)
                 rows = cursor.fetchall()
-                print(rows)
                 if rows and check_password_hash(rows[0][0], password):
                     print("logged in")
                     return True
