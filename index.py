@@ -141,6 +141,7 @@ def LogIn():
 #creating account 
 @app.route("/CreateAccount",methods=["post"])
 def CreteAccount():
+    datalist = connectDatabase() 
     UserName = request.form["UserName"]
     Gmail = request.form["Gmail"]
     Password = request.form["Password"]
