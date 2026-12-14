@@ -176,8 +176,6 @@ def loginAccount():
     UsernameOrGmail = request.form["UserNameOrGmail"]
     Password = request.form["Password"]
     datalist = connectDatabase()
-    print(datalist) # datalist
-    print(UsernameOrGmail,Password) # print
     GmailKeyConfirmation =  "@" in UsernameOrGmail
     print("GmaiKeyConfirmation",GmailKeyConfirmation)  #print
     if GmailKeyConfirmation:
